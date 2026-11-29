@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fdfaf3">
+  <meta name="description" content="Wormy Wings — сказочная браузерная игра о маленькой птичке и разноцветных червячках.">
+  <title>Wormy Wings</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="game.js?v=3" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <button type="button" class="brand" data-action="brand" aria-label="Wormy Wings — главное меню">
+        <canvas id="logo" width="84" height="84" aria-hidden="true"></canvas>
+        <span>Wormy <b>Wings</b></span>
+      </button>
+      <nav class="nav" aria-label="Меню игры">
+        <button type="button" data-action="help"><span aria-hidden="true">?</span><span>Как играть</span></button>
+        <button type="button" data-action="awards"><span class="nav-star" aria-hidden="true">✦</span><span>Достижения</span></button>
+        <button type="button" data-action="skins"><span aria-hidden="true">✿</span><span>Образы</span></button>
+        <button type="button" class="sound" data-action="sound" aria-label="Звук" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="frame" class="frame" aria-label="Игровая область Wormy Wings" data-mode="menu">
+        <div id="hud" class="hud" hidden>
+          <div class="hud-lives"><span class="hud-label">ЖИЗНИ</span><span id="lives" class="hearts" role="img"></span></div>
+          <div class="hud-stat"><span class="hud-label">ОЧКИ</span><strong id="score">0</strong></div>
+          <div class="hud-stat"><span class="hud-label">РЕКОРД</span><strong id="best">0</strong></div>
+          <div id="zone" class="hud-zone"></div>
+          <button type="button" class="pause-button" data-action="pause" aria-label="Пауза">Ⅱ</button>
+        </div>
+        <div id="powers" class="powers" hidden aria-label="Активные способности"></div>
+        <div id="stage" class="stage">
+          <canvas id="game" aria-label="Птичка и игровой мир"></canvas>
+          <div id="menu" class="menu">
+            <div class="best-pill"><span class="trophy" aria-hidden="true">♛</span><div><span>ЛИЧНЫЙ РЕКОРД</span><strong id="menu-best">0</strong></div></div>
+            <div class="hero-copy">
+              <div class="hero-title">
+                <h1><span>Wormy</span><span>Wings<span class="title-period">!</span></span></h1>
+              </div>
+              <p>Выбери высоту и отправляйся<br class="desktop-break"> за разноцветными червячками.</p>
+              <button type="button" class="primary play" data-action="start"><span class="triangle" aria-hidden="true"></span>Играть</button>
+              <div class="menu-links">
+                <button type="button" data-action="help">Как играть</button>
+                <button type="button" data-action="awards">Достижения</button>
+              </div>
+            </div>
+            <div class="scene-label"><span aria-hidden="true">✿</span> Цветочная поляна</div>
+          </div>
+          <div id="notice" class="notice" role="status" hidden></div>
+        </div>
+      </section>
+      <footer class="footer">
+        <div class="controls-hint"><span class="keycap">↑</span><span class="keycap">↓</span><span class="desktop-hint">Высота</span><span class="touch-hint">Коснись поля, чтобы выбрать высоту</span></div>
+        <div class="flight-controls" aria-label="Управление полётом">
+          <button type="button" class="keycap" data-steer="-1" aria-label="Лететь назад" title="Лететь назад">←</button>
+          <button type="button" class="keycap" data-action="higher" aria-label="Выше">↑</button>
+          <button type="button" class="keycap" data-action="lower" aria-label="Ниже">↓</button>
+          <button type="button" class="keycap" data-steer="1" aria-label="Ускориться" title="Ускориться">→</button>
+        </div>
+        <span class="pause-hint"><span class="keycap">Esc</span> Пауза</span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="modal" aria-labelledby="dialog-title">
+    <button type="button" id="dialog-close" class="dialog-close" data-action="close" aria-label="Закрыть">×</button>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>
